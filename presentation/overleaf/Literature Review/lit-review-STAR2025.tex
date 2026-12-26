@@ -1,0 +1,799 @@
+\documentclass{article}
+
+\usepackage[english]{babel}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Literature Review on Empathy}
+\author{Ali and Shadi}
+\date{}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Methods for Analyzing Empathy in Text}
+
+\subsection{Lexical and Linguistic Analysis Methods}
+
+\subsubsection{Empath: Understanding Topic Signals in Large-Scale Text}
+\paragraph{\cite{fast2016empath}}.
+
+\textbf{Summary:}
+This paper introduces Empath, a lexicon-based text analysis tool that can analyze text across 200 built-in emotional and topical categories. Unlike fixed lexicons such as LIWC, Empath can also generate new lexical categories from a small set of seed words. It uses word embeddings trained on 1.8 billion words of fiction to find related terms, then validates categories using crowdsourcing. The authors show that Empath strongly correlates with LIWC across shared categories.
+
+\textbf{Relevance:}
+This is highly relevant for lexicon-based empathy analysis because it provides an interpretable way to measure emotional and topical signals in story retellings, empathy responses, and keyword selections.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 1.8 billion words of modern fiction used to train word embeddings
+    \item 200 built-in validated categories
+    \item Validation datasets including tweets, movie reviews, and other text corpora
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Train word embeddings on fiction
+    \item Use seed words to generate category word lists
+    \item Validate generated categories through crowdsourcing
+    \item Compare Empath category counts with LIWC
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Categories depend on the training corpus, so fiction-based embeddings may introduce bias
+    \item Lexicon counts may miss context, sarcasm, negation, and deeper meaning
+    \item The tool measures word-category presence, not empathy directly
+\end{itemize}
+
+\textbf{Keywords:}
+Empath, lexicon-based analysis, LIWC, emotion lexicons, topic signals, text analysis, word embeddings
+
+\textbf{Ethics:}
+Because Empath is data-driven, researchers should be careful about corpus bias and avoid treating category counts as complete psychological evidence.
+
+\textbf{Code:}
+\href{https://github.com/Ejhfast/empath-client}{Repo}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Communication-Based Empathy Frameworks}
+
+\subsubsection{A Computational Approach to Understanding Empathy Expressed in Text-Based Mental Health Support}
+\paragraph{\cite{sharma2020empathy}}. 
+
+\textbf{Summary:} 
+The authors introduce EPITOME, a conceptual framework that defines three communication mechanisms of empathy: Emotional Reactions, Interpretations, and Explorations. Each mechanism is annotated on a scale of 0, 1, and 2. They collect a dataset of 10k post-response pairs annotated with these mechanisms and supporting rationales.
+
+Using this dataset, they develop a multi-task RoBERTa-based bi-encoder model that identifies empathy and extracts rationales. Experiments show that the model can effectively identify empathic conversations. They further apply the model to analyze 235k real-world mental health interactions.
+
+\textbf{Relevance:}
+This paper defines how empathy is expressed in language, which is important for understanding the generation side of empathetic AI.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 10k annotated post-response pairs with empathy mechanisms and rationales
+    \item Data collected from TalkLife and mental health subreddits
+    \item Additional 235k TalkLife interactions used for large-scale analysis
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Define EPITOME framework
+    \item Annotate data using crowdworkers with rationale spans
+    \item Train multi-task RoBERTa bi-encoder model
+    \item Perform empathy classification and rationale extraction
+    \item Apply trained model to large-scale behavioral analysis
+\end{itemize}
+
+\textbf{Concepts they introduced or techniques they used:}
+\begin{itemize}
+    \item Emotional Reactions
+    \item Interpretations
+    \item Explorations
+    \item Rationale-based explainable modeling
+    \item Empathy as a linguistic and observable construct
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Scoring may oversimplify empathy
+    \item Focuses on expressed empathy, not perceived empathy from users
+    \item Relies on crowdworker annotations instead of real recipients
+    \item Limited to English and specific online communities
+\end{itemize}
+
+\textbf{Keywords:}
+Empathy, EPITOME, mental health support, text-based communication, explainable NLP, cognitive empathy
+
+\textbf{How to extend:}
+\begin{itemize}
+    \item Evaluate how expressed empathy translates to perceived empathy by real users
+    \item Extend from short responses to full multi-turn conversations
+    \item Move beyond discrete labels to more continuous or contextual empathy measures
+\end{itemize}
+
+\textbf{Code:}
+\href{https://github.com/behavioral-data/Empathy-Mental-Health}{Repo}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Modeling Empathetic Alignment in Conversation}
+\paragraph{\cite{yang2024alignment}}.
+
+\textbf{Summary:}
+This paper models empathy as alignment between a speaker's experience and an observer's response. Using Appraisal Theory, the authors annotate how targets describe their experiences and how observers respond to them. They introduce ALOE, a dataset of therapeutic Reddit conversations with span-level appraisals and alignments. The study finds that many replies are weakly aligned and often give advice rather than directly acknowledging the target's perspective. Mental health professionals show higher alignment than laypeople.
+
+\textbf{Relevance:}
+This paper is very relevant for analyzing empathy responses because it gives a concrete way to compare a story and a response. Instead of only asking whether a response sounds empathetic, it asks whether the response actually aligns with what the storyteller expressed.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Therapeutic Reddit conversations
+    \item 9,284 appraisal spans
+    \item 3,262 alignments between target and observer spans
+    \item Large-scale analysis of Reddit posts and comments
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Use Appraisal Theory to label experiences
+    \item Annotate target and observer spans
+    \item Identify alignments between original posts and responses
+    \item Train models to recognize appraisals and alignments
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Reddit data may not generalize to private or clinical settings
+    \item Annotations rely on third-party interpretation rather than the original user's perception
+    \item The method is complex and annotation-heavy
+\end{itemize}
+
+\textbf{Keywords:}
+Empathetic alignment, Appraisal Theory, Reddit, mental health support, perspective-taking, span annotation
+
+\textbf{Ethics:}
+The use of mental health forum data requires careful handling because users may share vulnerable or distressing experiences.
+
+\textbf{Code:}
+\href{https://github.com/jessicayjm/modeling_empathy_alignment}{Repo}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Embedding and Feature-Based Empathy Scoring}
+
+\subsubsection{Scoring with Large Language Models: A Study on Measuring Empathy of Responses in Dialogues}
+\paragraph{\cite{xie2024scoring}}. 
+
+\textbf{Summary:}
+This paper studies whether LLMs can score empathy in dialogue responses and whether their scoring can be explained using clearer, human-interpretable features.
+
+\textbf{Relevance:}
+It focuses on understanding how LLMs measure empathy and how their scoring can be made more interpretable instead of being treated as a black box.
+
+\textbf{Data:}
+They use the Welivita and Pu empathy dataset based on EmpatheticDialogues. It has:
+\begin{itemize}
+    \item 2,000 dialogue situations
+    \item 3 responses per situation: human, ChatGPT, and prompted ChatGPT
+    \item Human empathy ratings from 1 to 3
+\end{itemize}
+
+\textbf{Method:}
+They first benchmark OpenAI models for empathy scoring. GPT-4o-mini performs best among the tested models with 46.61\% accuracy. After fine-tuning, GPT-4o-mini reaches 54.69\% accuracy.
+
+Then they train classifiers like Logistic Regression, SVC, Random Forest, Decision Tree, and MLP using different feature sets to see whether simpler models can imitate LLM scoring.
+
+\textbf{Concepts they introduced or techniques they used:}
+\begin{itemize}
+    \item Embeddings
+    \item MITI codes from motivational interviewing
+    \item Explicit empathy subfactors such as validation of feelings, reassurance, warmth, emotional resonance, and perspective-taking
+    \item A combination of MITI codes and empathy subfactors
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+The study uses only one dataset, so the results may not generalize well to other dialogue types, cultures, or real mental-health conversations. Also, the best accuracy is still only around 55\%, so LLM empathy scoring is far from perfect.
+
+\textbf{Keywords:}
+LLMs, empathy scoring, interpretability, dialogue, MITI, embeddings
+
+\textbf{How to extend:}
+Future work could use multiple datasets from different domains and cultures and incorporate additional factors like sentiment and emotion to improve empathy scoring.
+
+\textbf{Code:}
+\href{https://github.com/henryjxie/Scoring-with-Large-Language-Models}{Repo}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Modeling Empathic Similarity in Personal Narratives}
+\paragraph{\cite{shen2023empathicstories}}.
+
+\textbf{Summary:}
+This paper introduces the task of empathic similarity, which measures how much two people may emotionally resonate with each other's personal stories. The authors argue that empathic similarity is different from ordinary semantic similarity. They define three main components: the main event, emotional reaction, and moral or takeaway of the story. They also introduce the EMPATHICSTORIES dataset and show that models trained on empathic similarity perform better than general semantic similarity models for retrieving stories people empathize with.
+
+\textbf{Relevance:}
+This paper is directly relevant to analyzing story retellings because it gives a framework for comparing stories beyond surface-level meaning. It can help measure whether human and LLM retellings preserve the emotional experience, central event, and takeaway of the original story.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 1,500 personal stories
+    \item 2,000 story pairs annotated for empathic similarity
+    \item Free-text annotations for main event, emotional reaction, moral, and empathy reasons
+    \item User study with 150 participants
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Define empathic similarity using event, emotion, and moral alignment
+    \item Collect annotations for individual stories and story pairs
+    \item Fine-tune models to predict empathic similarity
+    \item Compare retrieval performance against semantic similarity baselines such as SBERT
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Empathic similarity is subjective and may vary across readers
+    \item Crowdsourced labels may not fully represent the original narrator's perspective
+    \item The task focuses on story pairs, not direct response quality
+\end{itemize}
+
+\textbf{Keywords:}
+Empathic similarity, personal narratives, story retellings, emotional resonance, semantic similarity, SBERT
+
+\textbf{Ethics:}
+Personal narratives can contain sensitive experiences, so privacy and respectful handling of story data are important.
+
+\textbf{Code:}
+Not specified.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Can Machines Resonate with Humans? Evaluating the Emotional and Empathic Comprehension of LMs}
+\paragraph{\cite{manzoor2024machines}}.
+
+\textbf{Summary:}
+This paper evaluates whether language models can understand emotional and empathic similarity between personal narratives. Building on EMPATHICSTORIES, the authors test contrastive learning, sentence embedding models, chain-of-thought prompting, and LLM fine-tuning. Although these methods improve performance somewhat, the overall results remain limited. The authors argue that low annotator agreement and the subjective nature of empathy labels create a major bottleneck. They also collect Urdu story pairs to test whether cultural background changes this subjectivity.
+
+\textbf{Relevance:}
+This paper is useful because it warns that empathy-related similarity is difficult to model even with strong LMs. It supports the idea that our project should be careful with empathy scoring and should not assume that embeddings or LLMs automatically capture empathy.
+
+\textbf{Data:}
+\begin{itemize}
+    \item EMPATHICSTORIES dataset
+    \item Additional English story-pair annotations
+    \item Newly collected Urdu story pairs
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Fine-tune sentence embedding models
+    \item Use contrastive learning losses
+    \item Test LLM reasoning and supervised fine-tuning
+    \item Analyze annotator agreement and cultural effects
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Model improvements remain limited
+    \item The task may be constrained by subjective labels
+    \item Small-scale human reannotation limits broader conclusions
+\end{itemize}
+
+\textbf{Keywords:}
+Empathic comprehension, empathic similarity, language models, contrastive learning, annotator disagreement, Urdu dataset
+
+\textbf{Ethics:}
+The paper highlights that empathy labels are subjective and may reflect annotator background, culture, and interpretation.
+
+\textbf{Code:}
+\href{https://github.com/yuxiaw/Empathic-Similarity}{Repo}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Review Papers for Empathy Recognition}
+
+\subsubsection{A Scoping Review of Empathy Recognition in Text Using Natural Language Processing}
+\paragraph{\cite{shetty2024scoping}}.
+
+\textbf{Summary:}
+This paper reviews NLP studies that recognize empathy in text. The authors search six databases and identify 39 relevant studies. They summarize how empathy is defined, what datasets are used, what models are tested, and how well those models perform. The review finds that empathy definitions vary widely, and that transformer-based methods have become more common. However, the authors emphasize that defining and measuring empathy in text remains difficult.
+
+\textbf{Relevance:}
+This review is useful for positioning our project within the broader NLP empathy literature. It supports the need to clearly define what kind of empathy we are analyzing before selecting methods.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 2,446 publications screened
+    \item 39 studies included in the final review
+    \item Studies from health-related and non-health-related text settings
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Conduct scoping review using PRISMA-ScR guidelines
+    \item Search six academic databases
+    \item Extract definitions, datasets, methods, and model performance
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Many studies define empathy differently
+    \item Empathy recognition in asynchronous written communication remains underdeveloped
+    \item More transparent annotation guidelines and examples are needed
+\end{itemize}
+
+\textbf{Keywords:}
+Empathy recognition, NLP, scoping review, patient communication, machine learning, text classification
+
+\textbf{Ethics:}
+The review is especially relevant to sensitive healthcare communication, where incorrect empathy detection may affect patient-provider relationships.
+
+\textbf{Code:}
+Not applicable.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Analyzing Narrative Empathy in Readers' Responses to Literature}
+\paragraph{\cite{fernandez2025narrative}}.
+
+\textbf{Summary:}
+This paper proposes a taxonomy for identifying linguistic evidence of narrative empathy in readers' verbal responses. The author argues that qualitative empathy research needs clearer rules for deciding whether a reader's response shows empathy. The taxonomy ranges from explicit statements of empathy to more implicit evidence, such as perspective-taking or references to a character's mental state. The framework is illustrated using focus group responses to short stories.
+
+\textbf{Relevance:}
+This is useful for our project because story retellings and responses may show empathy indirectly. The paper helps us think about what linguistic evidence counts as empathy, especially when participants do not explicitly say they felt empathy.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Focus group responses from nine readers
+    \item Reader responses to two short stories by Eduardo Galeano
+    \item Qualitative verbal data in Spanish
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Review prior narrative empathy research
+    \item Develop a taxonomy of linguistic evidence
+    \item Apply the taxonomy to qualitative reader-response data
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item The study is qualitative and small-scale
+    \item It focuses on literature rather than human-AI empathy
+    \item The taxonomy may need adaptation for computational analysis
+\end{itemize}
+
+\textbf{Keywords:}
+Narrative empathy, reader response, linguistic evidence, qualitative analysis, perspective-taking
+
+\textbf{Ethics:}
+The paper notes that empathy should not be romanticized, since interpreting or appropriating another person's experience can raise ethical concerns.
+
+\textbf{Code:}
+Not applicable.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Human Perception of Empathy in AI Systems}
+
+\subsubsection{Empathy Toward Artificial Intelligence Versus Human Experiences and the Role of Transparency in Mental Health and Social Support Chatbot Design}
+\paragraph{\cite{shen2024friendly}}.
+
+\textbf{Summary:}
+This paper studies how people empathize with AI-written stories compared to human-written stories, especially in the context of mental health and social support chatbots. The goal is to understand whether empathy differs depending on whether a story is written by a human or an AI, and how transparency about the author affects this. The results show that people generally feel more empathy toward human-written stories, but AI-generated stories can sometimes produce strong empathy when they are directly tailored to the user’s experience.
+
+\textbf{Relevance:}
+The paper focuses on how empathy toward AI is perceived by humans, rather than how AI generates empathy. It highlights that empathy in human-AI interaction depends not just on the content, but also on perception, trust, and transparency.
+
+\textbf{Data:}
+The study includes 985 participants from crowdsourced experiments. Each participant wrote a personal story and then rated their empathy toward two other stories, one written by a human and one by ChatGPT.
+
+\textbf{Method:}
+The authors ran four experimental conditions comparing human-written and AI-written stories, with and without transparency about the author. They measured empathy using a shortened State Empathy Scale and analyzed open-ended responses.
+
+\textbf{Concepts they introduced or techniques they used:}
+\begin{itemize}
+    \item Comparing empathy toward human vs AI narratives
+    \item Transparency
+    \item Retrieved vs generated AI responses
+    \item Mixed-method approach
+    \item State Empathy Scale
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+The study mainly uses crowdsourced participants, who are not very diverse, so the results may not generalize to all populations. Not all participants experienced all conditions.
+
+\textbf{Keywords:}
+empathy, AI vs human, transparency, mental health chatbots, human-AI interaction
+
+\textbf{How to extend:}
+Future work could test these findings on more diverse populations and in real-world chatbot settings.
+
+\textbf{Code:}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The OMG-Empathy Dataset: Evaluating the Impact of Affective Behavior in Storytelling}
+\paragraph{\cite{barros2019omg}}.
+
+\textbf{Summary:}
+This paper introduces the OMG-Empathy dataset, which studies empathy as the affective impact a storyteller has on a listener. The dataset contains dyadic interactions where speakers tell emotional stories and listeners continuously annotate how the story affects their emotional state. The authors argue that empathy should not only be studied as emotion expression recognition, but also as how one person's affective behavior changes another person's internal state.
+
+\textbf{Relevance:}
+This paper is relevant because our project also involves emotionally charged stories. It supports treating empathy as a listener-side response to a story, not only as a property of the text itself.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 7 hours of audiovisual human-human interaction
+    \item 10 participants interacting with 4 speakers
+    \item 80 videos, each around 5 minutes
+    \item Continuous listener valence annotations
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Record dyadic storytelling interactions
+    \item Ask listeners to annotate their affective state using a continuous valence scale
+    \item Provide personalized and generalized empathy evaluation protocols
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Dataset is audiovisual, so it may not directly apply to text-only analysis
+    \item Small number of participants
+    \item Uses controlled story prompts rather than fully natural conversations
+\end{itemize}
+
+\textbf{Keywords:}
+OMG-Empathy, storytelling, affective behavior, valence, artificial empathy, emotion contagion
+
+\textbf{Ethics:}
+The dataset involves emotional reactions and interpersonal interaction, so participant consent and privacy are important.
+
+\textbf{Code:}
+Not specified.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Empathic AI: A Multidisciplinary Approach to Computational Empathy for Understanding and Enhancing Human-AI Interaction}
+\paragraph{\cite{lee2024empathic}}. 
+
+\textbf{Summary:}
+This paper studies how empathy works in both humans and AI, combining psychology and computational approaches. Across multiple experiments, it shows that AI systems can generate highly believable empathetic responses, but often fail to accurately understand human intentions and emotions. The paper introduces concepts like emotional alignment and highlights a gap between actual empathic understanding and perceived empathy.
+
+\textbf{Relevance:}
+It directly highlights the mismatch between expressed empathy, perceived empathy, and actual understanding in AI systems.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Multiple datasets across studies, including emotion diaries, open-domain conversations, AI-generated responses, human evaluations, and social robot interactions
+    \item Measures include empathic understanding, emotional alignment, conversation engagement, and nonverbal cue alignment
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Combines computational modeling, user studies, prompting experiments, and psychological evaluation
+    \item Tests how humans and AI express, perceive, and evaluate empathy
+    \item Uses both quantitative measures and qualitative analysis
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Some studies rely on perceived empathy, which may not reflect actual empathic understanding
+    \item LLMs can produce responses that look empathetic but still fail to understand context accurately
+    \item The work covers many settings, so each individual study has limited depth
+\end{itemize}
+
+\textbf{Keywords:}
+Empathic AI, human-AI interaction, emotional alignment, perceived empathy, LLMs, social robots, computational empathy
+
+\textbf{Ethics:}
+The dissertation emphasizes safe and ethical human-AI interaction, especially in sensitive contexts like mental health support, companionship, and social robotics.
+
+\textbf{Code:}
+Not provided.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\section{LLM-Based Empathy, Emotion Understanding, and Alignment}
+
+\subsection{LLMs Compared with Human Counselors}
+
+\subsubsection{Text-Based Emotion Inference and Empathetic Response: Evaluating the Capabilities of Large Language Models Relative to Human Counselors}
+\paragraph{\cite{zhou2026emotioninference}}.
+
+\textbf{Summary:}
+This study compares LLMs with human counselors on two empathy-related tasks: emotion inference and empathetic response generation. The authors evaluate DeepSeek-R1, Qwen-Max, and GPT-4o against 50 human counselors, including novice and experienced practitioners. Results show that humans, especially novices, perform better at identifying negative emotions, while LLMs perform better at identifying positive emotions. For empathetic responses, both humans and LLMs perform better in positive contexts than negative contexts, with no major overall group difference.
+
+\textbf{Relevance:}
+This paper is relevant because it separates empathy into understanding emotions and responding empathetically. This distinction is useful for our project because story retellings, keyword choices, and empathy responses may reflect different parts of empathy.
+
+\textbf{Data:}
+\begin{itemize}
+    \item 104 text-based counseling scenarios
+    \item 50 human counselors: 20 novices and 30 experienced practitioners
+    \item LLM outputs from DeepSeek-R1, Qwen-Max, and GPT-4o
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Evaluate emotion inference and empathetic response quality
+    \item Compare LLMs against human counselors
+    \item Use linear mixed-effects modeling with confidence intervals
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Uses structured counseling scenarios rather than natural conversations
+    \item LLM empathy may reflect standardized language rather than genuine understanding
+    \item Results may not generalize to long-term mental health support
+\end{itemize}
+
+\textbf{Keywords:}
+LLMs, emotion inference, empathetic response, counseling, GPT-4o, DeepSeek-R1, Qwen-Max
+
+\textbf{Ethics:}
+The paper is connected to mental health support, so overreliance on LLMs for counseling should be treated carefully.
+
+\textbf{Code:}
+Not specified.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Internal Emotion Representations in LLMs}
+
+\subsubsection{Emotion Concepts and Their Function in a Large Language Model}
+\paragraph{\cite{sofroniew2026emotionconcepts}}.
+
+\textbf{Summary:}
+This paper investigates whether an LLM internally represents emotion concepts. The authors analyze Claude Sonnet 4.5 and identify emotion vectors, or linear representations of emotions such as happy, sad, calm, and desperate. They find that these vectors activate in expected emotional contexts and can causally influence model behavior. The paper introduces the idea of functional emotions: emotion-like patterns in model behavior that do not imply subjective experience, but still affect outputs and alignment-relevant behavior.
+
+\textbf{Relevance:}
+This paper is useful for understanding why LLM responses can appear emotionally expressive. It supports the idea that LLM empathy may involve internal representations of emotion concepts, even though this does not mean the model actually feels empathy.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Synthetic stories involving 171 emotion concepts
+    \item Human-assistant conversation datasets
+    \item Naturalistic model transcripts and alignment evaluation scenarios
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Extract emotion vectors from model activations
+    \item Test whether vectors activate in expected contexts
+    \item Use steering experiments to test causal effects on behavior
+    \item Analyze emotional vector space using clustering and principal components
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Focuses on one model family
+    \item Assumes emotion concepts can be represented as linear directions
+    \item Synthetic stories may bias the extracted emotion vectors
+    \item Does not show that LLMs have subjective emotional experience
+\end{itemize}
+
+\textbf{Keywords:}
+Emotion vectors, functional emotions, LLM interpretability, Claude, activation steering, emotional representation
+
+\textbf{Ethics:}
+The paper is important for AI safety because emotion-like representations may influence sycophancy, reward hacking, and other alignment-relevant behaviors.
+
+\textbf{Code:}
+Not specified.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{LLM Alignment and Empathic Style Control}
+
+\subsubsection{Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback}
+\paragraph{\cite{bai2022rlhf}}. 
+
+\textbf{Summary:}
+This paper introduces a method for training language models to behave as helpful and harmless assistants using Reinforcement Learning from Human Feedback. The idea is to collect human preferences by having crowdworkers compare different model responses and choose which one is better or safer. This data is then used to train a reward model, which guides further optimization using PPO. The results show that RLHF improves both performance and alignment across tasks. However, the paper also points out an important trade-off: if you focus too much on harmlessness, the model can become overly cautious and less helpful.
+
+\textbf{Relevance:}
+This paper is important for understanding how empathy-like behavior emerges in LLMs. Instead of explicitly defining empathy, the model learns it indirectly through human preferences like helpfulness and harmlessness.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Human preference data collected from crowdworkers comparing different assistant responses
+    \item Helpfulness and harmlessness datasets built from model conversations and red-teaming tasks
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Collect human preference comparisons between model responses
+    \item Train preference models using the comparison data
+    \item Fine-tune language models with RLHF and PPO
+    \item Evaluate helpfulness, harmlessness, bias, and model behavior
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Does not directly define or measure empathy
+    \item Human preferences may reward responses that sound empathetic without confirming real understanding
+    \item Harmlessness training can make models overly cautious or less helpful
+\end{itemize}
+
+\textbf{Keywords:}
+RLHF, human feedback, preference modeling, helpfulness, harmlessness, alignment, assistant behavior
+
+\textbf{Ethics:}
+The paper directly addresses AI safety by training models to be helpful and harmless. However, it also shows ethical trade-offs between being useful and avoiding harmful behavior.
+
+\textbf{Code:}
+Dataset/code resources are partially available through the authors' HH-RLHF release.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{BILLY: Steering Large Language Models via Merging Persona Vectors for Creative Generation}
+\paragraph{\cite{pai2026billy}}. 
+
+\textbf{Summary:}
+This paper introduces a way to control how large language models generate text by using persona vectors instead of just prompts. The idea is to represent different personalities or styles as vectors in the model's latent space and then combine them to guide the output. This makes it possible to control tone, personality, and creativity more consistently.
+
+\textbf{Relevance:}
+It shows a direct way to control how empathy is expressed in LLMs. Since empathy is influenced by tone, personality, and perspective, changing the model's persona can affect how empathetic the response feels.
+
+\textbf{Data:}
+\begin{itemize}
+    \item Creativity-oriented benchmark tasks used to compare BILLY with prompting and multi-LLM methods
+    \item Persona-based prompts and model outputs generated under different steering conditions
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Extract persona vectors from a language model's activation space
+    \item Merge multiple persona vectors to steer generation
+    \item Compare outputs against single-model prompting and multi-LLM approaches
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item The method focuses on creativity rather than empathy directly
+    \item It is not tested as a tool for measuring empathy or emotional understanding
+    \item Steering personas may control style, but it does not prove that the model understands the user's emotions
+\end{itemize}
+
+\textbf{Keywords:}
+Persona vectors, activation steering, creativity, LLM control, persona blending, generation style, interpretability
+
+\textbf{Ethics:}
+The paper is less focused on ethics, but persona steering raises questions about transparency, user trust, and whether models can simulate emotional or social traits without actually possessing them.
+
+\textbf{Code:}
+Code is available through the authors' project page/GitHub.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Conceptual and Ethical Perspectives on Human-AI Empathy}
+
+\subsubsection{The Human-AI Empathy Loop: A Path Toward Stronger Human-AI Relationships}
+\paragraph{\cite{gu2025empathyloop}}. 
+
+\textbf{Summary:}
+This paper introduces the human-AI empathy loop, which views empathy as a two-way, ongoing interaction between humans and AI instead of something one-sided. It breaks empathy into different types: affective, cognitive, motivational, and behavioral. The framework includes human-to-AI empathy, AI-to-human empathy, and AI-to-AI empathy in multi-agent settings.
+
+\textbf{Relevance:}
+The study treats empathy as something that emerges through interaction, not just something a model produces or a human measures. This is closely related to studying mismatches between how empathy is expressed, scored, and perceived.
+
+\textbf{Data:}
+\begin{itemize}
+    \item No original dataset
+    \item Draws on prior research in empathy, psychology, human-AI interaction, and social AI
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Reviews existing empathy research and applies it to human-AI interaction
+    \item Proposes a loop-based framework covering human-to-AI, AI-to-human, and AI-to-AI empathy
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item The framework is conceptual and not tested with original experiments
+    \item It does not provide a concrete computational metric for measuring the empathy loop
+    \item The idea of AI-to-AI empathy remains speculative
+\end{itemize}
+
+\textbf{Keywords:}
+Human-AI empathy, empathy loop, affective empathy, cognitive empathy, motivational empathy, behavioral empathy, social AI
+
+\textbf{Ethics:}
+The paper raises ethical questions about whether AI should be treated as a legitimate empathy target and how empathy toward AI may affect fairness, trust, and social relationships.
+
+\textbf{Code:}
+Not applicable.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Feels Like Empathy: How ``Emotional'' AI Challenges Human Essence}
+\paragraph{\cite{chen2023feels}}. 
+
+\textbf{Summary:}
+This paper looks at Artificial Emotional Intelligence and argues that what we call ``AI empathy'' is not something the AI actually has, but something that emerges from interactions between humans and the system. Using a socio-technical perspective, the authors show that empathy comes from the relationship between people, technology, and context, not just the AI itself.
+
+\textbf{Relevance:}
+The paper challenges the idea that AI can truly possess empathy. Instead, it supports the view that empathy is constructed through interaction and perception.
+
+\textbf{Data:}
+\begin{itemize}
+    \item No original experimental dataset
+    \item Uses literature from AI, artificial emotional intelligence, personification, ethics, ontology, and socio-technical systems
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Conducts a critical literature review
+    \item Uses a socio-technical systems lens to analyze how AI empathy is constructed through people, technology, tasks, and context
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item The paper is theoretical and does not empirically test user reactions to emotional AI
+    \item It focuses more on ethical and philosophical implications than computational measurement
+    \item It does not provide a practical framework for scoring empathy in text
+\end{itemize}
+
+\textbf{Keywords:}
+Artificial emotional intelligence, emergent empathy, personification, dehumanization, socio-technical systems, AI ethics
+
+\textbf{Ethics:}
+The paper strongly focuses on ethics, especially the risk that personifying AI may blur the boundary between human and machine empathy.
+
+\textbf{Code:}
+Not applicable.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Towards Friendly AI: A Comprehensive Review and New Perspectives on Human-AI Alignment}
+\paragraph{\cite{sun2024friendly}}. 
+
+\textbf{Summary:}
+This paper reviews the idea of Friendly AI, which focuses on designing AI systems that are beneficial to humans and support trust, respect, and understanding. It connects Friendly AI to explainable AI, privacy, fairness, and affective computing.
+
+\textbf{Relevance:}
+The study connects empathy to the bigger picture of human-AI alignment. It shows that understanding and responding to human emotions is an important part of making AI feel friendly or empathetic.
+
+\textbf{Data:}
+\begin{itemize}
+    \item No original dataset
+    \item Reviews prior work on Friendly AI, ethics, explainable AI, privacy, fairness, and affective computing
+\end{itemize}
+
+\textbf{Method:}
+\begin{itemize}
+    \item Provides a comprehensive review of Friendly AI from ethical and technical perspectives
+    \item Organizes related work around alignment, explainability, privacy, fairness, and affective computing
+\end{itemize}
+
+\textbf{Gaps and Shortcoming}
+\begin{itemize}
+    \item Friendly AI is still difficult to define and measure clearly
+    \item The paper is broad, so it does not deeply test one specific empathy-related method
+    \item It discusses affective computing but does not provide a direct empathy scoring framework
+\end{itemize}
+
+\textbf{Keywords:}
+Friendly AI, human-AI alignment, explainable AI, privacy, fairness, affective computing, AI ethics
+
+\textbf{Ethics:}
+Ethics is central to the paper. It focuses on building AI systems that align with human values, remain transparent, protect privacy, and support fair and beneficial interaction.
+
+\textbf{Code:}
+Not applicable.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliographystyle{alpha}
+\bibliography{ref}
+
+\end{document}
