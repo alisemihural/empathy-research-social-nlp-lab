@@ -1,0 +1,22 @@
+*.csv
+
+# Environment and generated files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS and Office files
+.DS_Store
+~$*
+
+# Local archive
+/_old/
+
+# Participant data (only the lexicons are tracked)
+/data/*
+!/data/raw/
+/data/raw/*
+!/data/raw/lexicons/
+/data/raw/lexicons/*
+!/data/raw/lexicons/*.txt
